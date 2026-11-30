@@ -1,0 +1,105 @@
+{
+ "app": "Klientlog",
+ "exportedAt": "2026-11-30T08:00:00.000Z",
+ "clients": [
+  {
+   "id": "rasmus-b",
+   "name": "Rasmus B.",
+   "addTo": [
+    "Rasmus B.",
+    "Rasmus B"
+   ],
+   "archived": false,
+   "days": [
+    {
+     "id": "d-rasmus-b",
+     "name": "Kondi + core + calisthenics 2",
+     "exercises": [
+      {
+       "id": "e-rb0",
+       "name": "Push-Up",
+       "sets": 3,
+       "reps": "6-10",
+       "note": "Pain cap 3/10 i albue og skulder, også aftenen og morgenen efter. 2 RIR. Gulvet hvis han kan holde kroppen helt lige, ellers lav bænk. Progression: flere reps, så fødderne op på bænk.",
+       "superset": true
+      },
+      {
+       "id": "e-rb1",
+       "name": "Bird Dog",
+       "sets": 3,
+       "reps": "8 pr. side",
+       "note": "Hold 2 sek i yderstilling. Ryggen helt stille.",
+       "superset": false
+      },
+      {
+       "id": "e-rb2",
+       "name": "Single-Arm DB Row",
+       "sets": 3,
+       "reps": "8-12 pr. side",
+       "note": "Pain cap 3/10 i albue og skulder, også aftenen og morgenen efter. Støt på bænk. 2 RIR. Træk albuen mod hoften.",
+       "superset": true
+      },
+      {
+       "id": "e-rb3",
+       "name": "Pallof Press",
+       "sets": 3,
+       "reps": "10 pr. side",
+       "note": "Kabel eller elastik. Hold 2 sek ude med strakte arme. Ingen rotation i kroppen.",
+       "superset": false
+      },
+      {
+       "id": "e-rb4",
+       "name": "Goblet Squat",
+       "sets": 3,
+       "reps": "8-12",
+       "note": "Én håndvægt. 2 RIR. 3 sek ned. Progression: tungere håndvægt, så pause i bunden.",
+       "superset": true
+      },
+      {
+       "id": "e-rb5",
+       "name": "Copenhagen Plank",
+       "sets": 3,
+       "reps": "20 sek pr. side",
+       "note": "Kort vægtstang: knæet på bænken. Progression: 30 sek, så foden på bænken.",
+       "superset": false
+      },
+      {
+       "id": "e-rb6",
+       "name": "Scapular Pull-Up",
+       "sets": 3,
+       "reps": "8",
+       "note": "Pain cap 3/10 i albue og skulder, også aftenen og morgenen efter. Strakte arme, træk kun skuldrene ned og tilbage. Hold 1 sek i toppen.",
+       "superset": true
+      },
+      {
+       "id": "e-rb7",
+       "name": "Single-Leg Romanian Deadlift",
+       "sets": 3,
+       "reps": "8 pr. ben",
+       "note": "Håndvægt i modsat hånd. Hold i noget let med den frie hånd hvis balancen driller. 2 RIR.",
+       "superset": false
+      },
+      {
+       "id": "e-rb8",
+       "name": "Rower Intervals",
+       "sets": 6,
+       "reps": "1 min hårdt / 1 min let",
+       "note": "Kondition. Hårdt = ca. 8/10. Progression: 8 runder, så 90 sek hårdt.",
+       "superset": false
+      },
+      {
+       "id": "e-rb9",
+       "name": "World's Greatest Stretch",
+       "sets": 2,
+       "reps": "5 pr. side",
+       "note": "Smidighed til sidst. Rolig vejrtrækning, hold 2 sek i hver stilling.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  }
+ ]
+}

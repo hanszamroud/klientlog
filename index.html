@@ -1202,6 +1202,18 @@ async function syncRepoPrograms(){
       const json = await (await fetch('programmer/'+f+'?t='+Date.now(), {cache:'no-store'})).json();
       for (const c of (json.clients||[])){
         if (!c || !c.id || !c.name) continue;
+        // Har filen "addTo", lægges dagene ind hos en eksisterende klient med det navn (kun dage der ikke findes i forvejen).
+        if (Array.isArray(c.addTo) && c.addTo.length){
+          const want = c.addTo.map(n => String(n).trim().toLowerCase());
+          const all = await S.db.collection('clients').get();
+          const hit = all.docs.find(d => want.includes(String((d.data()||{}).name||'').trim().toLowerCase()));
+          if (hit){
+            const cur = hit.data(); const days = (cur.days||[]).slice(); const ids = new Set(days.map(d => d.id));
+            const extra = (c.days||[]).filter(d => d && !ids.has(d.id));
+            if (extra.length){ await S.db.doc('clients/'+hit.id).update({ days: days.concat(extra) }); added++; }
+            continue;
+          }
+        }
         const ex = await S.db.doc('clients/'+c.id).get();
         if (!ex.exists){ await S.db.doc('clients/'+c.id).set({ name:c.name, archived:false, days:c.days||[], last:null, createdAt:new Date().toISOString(), order:String(c.name).toLowerCase(), importedWeeks:null }); added++; }
       }
