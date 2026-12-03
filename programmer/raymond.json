@@ -1,0 +1,117 @@
+{
+ "app": "Klientlog",
+ "exportedAt": "2026-12-03T08:00:00.000Z",
+ "clients": [
+  {
+   "id": "raymond",
+   "name": "Raymond",
+   "archived": false,
+   "days": [
+    {
+     "id": "d-raymond-a",
+     "name": "Helkrop (55 min)",
+     "exercises": [
+      {
+       "id": "e-ray0",
+       "name": "Bike Warm-Up",
+       "sets": 1,
+       "reps": "5 min",
+       "note": "Roligt tempo, han skal kunne snakke.",
+       "superset": false
+      },
+      {
+       "id": "e-ray1",
+       "name": "Box Squat",
+       "sets": 3,
+       "reps": "8-10",
+       "note": "Sæt dig let ned på en bænk og rejs dig igen. Kropsvægt først, så en let håndvægt foran brystet (Goblet). Fødderne flade, knæene ud over tæerne. Teknik før vægt: stop sættet når bevægelsen ændrer sig.",
+       "superset": false
+      },
+      {
+       "id": "e-ray2",
+       "name": "Leg Press",
+       "sets": 3,
+       "reps": "10-12",
+       "note": "Hele foden på pladen, lænden i sædet. 2-3 RIR. Progression: når alle sæt rammer 12 med god teknik, lidt mere vægt.",
+       "superset": false
+      },
+      {
+       "id": "e-ray3",
+       "name": "Machine Chest Press",
+       "sets": 3,
+       "reps": "10-12",
+       "note": "Kontrolleret ned, ca. 2 sek. 2-3 RIR. Teknik før vægt: stop sættet når bevægelsen ændrer sig.",
+       "superset": true
+      },
+      {
+       "id": "e-ray4",
+       "name": "Lat Pulldown",
+       "sets": 3,
+       "reps": "10-12",
+       "note": "Træk stangen ned til brystet, albuerne mod hofterne. Ingen svingen med kroppen. 2-3 RIR.",
+       "superset": false
+      },
+      {
+       "id": "e-ray5",
+       "name": "Seated Cable Row",
+       "sets": 3,
+       "reps": "10-12",
+       "note": "Ryggen rank, træk til maven, hold 1 sek. 2-3 RIR.",
+       "superset": true
+      },
+      {
+       "id": "e-ray6",
+       "name": "Machine Shoulder Press",
+       "sets": 2,
+       "reps": "10-12",
+       "note": "Ryggen mod ryglænet hele vejen. 2-3 RIR.",
+       "superset": false
+      },
+      {
+       "id": "e-ray7",
+       "name": "Seated Leg Curl",
+       "sets": 2,
+       "reps": "10-15",
+       "note": "Langsomt tilbage, ca. 2 sek. 2-3 RIR.",
+       "superset": true
+      },
+      {
+       "id": "e-ray8",
+       "name": "DB Curl",
+       "sets": 2,
+       "reps": "10-12",
+       "note": "Albuerne stille ind til kroppen, ingen svingen. 2-3 RIR.",
+       "superset": false
+      },
+      {
+       "id": "e-ray9",
+       "name": "Cable Triceps Pushdown",
+       "sets": 2,
+       "reps": "10-15",
+       "note": "Albuerne ind til siden, kun underarmen bevæger sig. 2-3 RIR.",
+       "superset": true
+      },
+      {
+       "id": "e-ray10",
+       "name": "Dead Bug",
+       "sets": 2,
+       "reps": "6 pr. side",
+       "note": "Langsomt. Start med kun benene hvis arm og ben samtidig er svært. Lænden i gulvet.",
+       "superset": false
+      },
+      {
+       "id": "e-ray11",
+       "name": "Farmer's Carry",
+       "sets": 3,
+       "reps": "20 m",
+       "note": "En håndvægt i hver hånd, rank ryg og rolige skridt. Godt til greb, holdning og kropskontrol. Progression: lidt tungere eller længere.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  }
+ ]
+}
