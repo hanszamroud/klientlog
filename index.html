@@ -460,7 +460,14 @@ window.addEventListener('pagehide', flushAll);
 function client(cid){ return S.clients.get(cid||S.cid); }
 function working(cid){ cid = cid||S.cid; if(!S.work[cid]) S.work[cid] = clone(S.clients.get(cid)); return S.work[cid]; }
 function dropWork(cid){ cid = cid||S.cid; if (cid && !pending(cpath(cid))) delete S.work[cid]; }
-function saveClient(cid, delay){ cid = cid||S.cid; const w = working(cid); save(cpath(cid), w, delay); }
+function saveClient(cid, delay){ cid = cid||S.cid; const w = working(cid); S.clients.set(cid, normClient(w)); save(cpath(cid), w, delay); }
+// En træning hører til en dag via dagens id. Ældre træninger uden id findes på dagens navn.
+function sessionIsDay(s, d){
+  if (!s || !d) return false;
+  if (s.dayId && d.id){ if (s.dayId===d.id) return true; if (((client()||{}).days||[]).some(x=>x.id===s.dayId)) return false; }
+  return norm(s.dayName)===norm(d.name);
+}
+function sameDay(a, b){ return (a.dayId && b.dayId) ? a.dayId===b.dayId : norm(a.dayName)===norm(b.dayName); }
 function sortedClients(){
   return [...S.clients.entries()].map(([id,c])=>({id,...c})).sort((a,b)=>String(a.name).localeCompare(String(b.name),'da'));
 }
@@ -474,9 +481,8 @@ function lastFor(name, beforeSeq, excludeId){
   }
   return null;
 }
-function lastSessionForDay(dayName){
-  const key = norm(dayName);
-  return S.list.find(s => norm(s.dayName)===key && logged(s)) || null;
+function lastSessionForDay(day){
+  return S.list.find(s => sessionIsDay(s, day) && logged(s)) || null;
 }
 function allExerciseNames(){
   const set = new Map();
@@ -582,7 +588,7 @@ function renderHome(main){
             S.local ? h('label',{class:'btn sm', for:'impFile'}, 'Importér backup', h('input',{type:'file', id:'impFile', accept:'.json,application/json', hidden:true, onchange:(ev)=>{ const f=ev.target.files&&ev.target.files[0]; ev.target.value=''; if (f) importBackup(f); }})) : null)
         : h('div',{class:'small muted'},'Eksport er ikke tilgængelig i denne visning. Åbn appen på claude.ai og prøv igen.'),
       h('div',{class:'small muted', id:'expStatus', style:'margin-top:8px'}, S.expStatus||'')),
-    h('div',{class:'small muted', style:'text-align:center'}, 'Version 17.11c')
+    h('div',{class:'small muted', style:'text-align:center'}, 'Version 27.12')
   ));
 }
 let exporting = false;
@@ -690,7 +696,7 @@ async function deleteClient(){
 
 // --- tabs ---
 function summaryData(sid, s){
-  const prevSame = S.list.find(x => x.id!==sid && (x.seq||0) < (s.seq||0) && norm(x.dayName)===norm(s.dayName) && logged(x));
+  const prevSame = S.list.find(x => x.id!==sid && (x.seq||0) < (s.seq||0) && sameDay(x, s) && logged(x));
   let vol = 0, volPrev = 0, sets = 0, prs = [];
   const rows = [];
   for (const ex of s.exercises||[]){
@@ -768,7 +774,7 @@ function renderDayPicker(main){
   }
   if (!(c.days||[]).length) stack.append(h('div',{class:'empty'}, h('h2',null,'Intet program endnu'), 'Gå til Program og tilføj den første dag.'));
   for (const d of c.days||[]){
-    const last = lastSessionForDay(d.name);
+    const last = lastSessionForDay(d);
     stack.append(h('button',{class:'daybtn', disabled:S.canWrite===false, onclick:()=>startSession(d)},
       h('h3',null, d.name),
       h('div',{class:'ex'}, programPreview(d.exercises) || 'Ingen øvelser endnu'),
@@ -780,13 +786,13 @@ function renderDayPicker(main){
 function setsSummary(s){ return (s.exercises||[]).filter(e=>(e.sets||[]).some(hasVal)).map(e=>e.name+' '+setsStr(e.sets)).join(' · ') || 'Intet logget endnu'; }
 function startSession(day){
   const now = Date.now();
-  const s = { dayName: day.name, date: todayISO(), week:null, seq: now, imported:false, createdAt:new Date().toISOString(), note:'',
+  const s = { dayName: day.name, dayId: day.id||null, date: todayISO(), week:null, seq: now, imported:false, createdAt:new Date().toISOString(), note:'',
     exercises: (day.exercises||[]).map(e => ({ name:e.name, target:e.reps||'', superset: !!e.superset, mode: e.mode, assist: e.assist, wtext: e.wtext, sets: Array.from({length: Math.max(1, e.sets||1)}, ()=>({reps:'',weight:''})), note: stickyFor(e.name) || '' })) };
   const sid = 's'+now.toString(36);
-  S.edit = { sid, s: clone(s), persisted:false }; S.menu=false; S.confirm=null; S.offers=[]; S.orderOffer=false; render(true);
+  S.edit = { sid, s: clone(s), persisted:false }; S.menu=false; S.confirm=null; render(true);
   window.scrollTo(0,0);
 }
-function openEditor(sid){ const s = S.sessions.get(sid); if(!s) return; S.edit = { sid, s: clone(s), persisted:true }; S.menu=false; S.confirm=null; S.offers=[]; S.orderOffer=false; render(true); window.scrollTo(0,0); }
+function openEditor(sid){ const s = S.sessions.get(sid); if(!s) return; S.edit = { sid, s: clone(s), persisted:true }; S.menu=false; S.confirm=null; render(true); window.scrollTo(0,0); }
 function closeEditor(){
   const e = S.edit; if(!e) return;
   flushAll();
@@ -795,7 +801,7 @@ function closeEditor(){
   }
   const showSummary = logged(e.s) && !e.s.imported;
   S.summary = showSummary ? { sid: e.sid, s: clone(e.s) } : null;
-  S.edit=null; S.offers=[]; S.orderOffer=false; S.tab='train'; dropWork(); render(true); window.scrollTo(0,0);
+  S.edit=null; S.tab='train'; dropWork(); render(true); window.scrollTo(0,0);
 }
 function meaningful(s){ return logged(s) || !!String(s.note||'').trim() || (s.exercises||[]).some(x=>String(x.note||'').trim() && String(x.note||'').trim() !== String(stickyFor(x.name)||'').trim()); }
 function saveEdit(delay){
@@ -813,10 +819,13 @@ function renderEditor(main, force){
   const s = e.s; const ro = S.canWrite===false;
   const stack = h('div',{class:'stack'});
   if (S.menu) stack.append(clientMenu());
-  const dateInp = h('input',{type:'date', value:s.date||'', disabled:ro, 'aria-label':'Dato', onchange:(ev)=>{ s.date = ev.target.value || s.date; saveEdit(0); }});
+  const dateInp = h('input',{type:'date', value:s.date||'', disabled:ro, 'aria-label':'Dato', onchange:(ev)=>{ const nd = ev.target.value || s.date; if (nd===s.date) return; s.date = nd;
+    if (!s.imported){ const c = Date.parse(s.createdAt||'') || Date.now(); const cd = new Date(c); s.seq = parseISO(nd).getTime() + (c - new Date(cd.getFullYear(), cd.getMonth(), cd.getDate()).getTime()); }
+    saveEdit(0); if (e.persisted) recomputeLast(S.cid); render(true); }});
   const dayChip = h('span',{class:'chip'}, s.dayName || 'Træning');
   stack.append(h('div',{class:'sessbar'}, dayChip, dateInp, s.imported ? h('span',{class:'small muted'},'Fra Numbers, uge '+s.week) : null));
-  renderOffers(stack);
+  const sync = canSync();
+  stack.append(h('div',{class:'small muted'}, sync ? 'Ændringer i øvelser, sæt og rækkefølge huskes i programmet til næste gang.' : (programDay() ? 'Ældre træning: ændringer her ændrer ikke programmet.' : 'Dagen findes ikke længere i programmet, så ændringer gælder kun denne træning.')));
 
   const cards = s.exercises.map((ex, i) => {
     const last = lastFor(ex.name, s.seq, e.sid);
@@ -830,11 +839,11 @@ function renderEditor(main, force){
     showName();
     const nameWrap = nameBox;
     const rm = h('button',{class:'mv', 'aria-label':'Fjern øvelse fra i dag', disabled:ro, onclick:()=>{ S.confirm = S.confirm==='rmex'+i ? null : 'rmex'+i; render(true); }}, '×');
-    const up = h('button',{class:'mv', 'aria-label':'Flyt øvelse op', disabled:ro||i===0, onclick:()=>{ move(s.exercises, i, -1); S.orderOffer=true; S.confirm=null; saveEdit(0); render(true); }}, '↑');
-    const dn = h('button',{class:'mv', 'aria-label':'Flyt øvelse ned', disabled:ro||i===s.exercises.length-1, onclick:()=>{ move(s.exercises, i, 1); S.orderOffer=true; S.confirm=null; saveEdit(0); render(true); }}, '↓');
+    const up = h('button',{class:'mv', 'aria-label':'Flyt øvelse op', disabled:ro||i===0, onclick:()=>{ move(s.exercises, i, -1); S.confirm=null; saveEdit(0); syncProgram(); render(true); }}, '↑');
+    const dn = h('button',{class:'mv', 'aria-label':'Flyt øvelse ned', disabled:ro||i===s.exercises.length-1, onclick:()=>{ move(s.exercises, i, 1); S.confirm=null; saveEdit(0); syncProgram(); render(true); }}, '↓');
     card.append(h('div',{class:'head'}, nameWrap, h('div',{class:'row', style:'flex-wrap:nowrap;gap:4px'}, up, dn, rm)));
-    if (S.confirm==='rmex'+i) card.append(h('div',{class:'confirm', style:'margin:6px 0'}, 'Fjern '+(ex.name||'øvelsen')+' fra denne træning?',
-      h('button',{class:'btn sm danger', onclick:()=>{ s.exercises.splice(i,1); S.confirm=null; saveEdit(0); render(true); }},'Fjern'),
+    if (S.confirm==='rmex'+i) card.append(h('div',{class:'confirm', style:'margin:6px 0'}, sync ? 'Fjern '+(ex.name||'øvelsen')+'? Den fjernes også fra programmet.' : 'Fjern '+(ex.name||'øvelsen')+' fra denne træning?',
+      h('button',{class:'btn sm danger', onclick:()=>{ s.exercises.splice(i,1); S.confirm=null; saveEdit(0); syncProgram(); render(true); }},'Fjern'),
       h('button',{class:'btn sm', onclick:()=>{ S.confirm=null; render(true); }},'Annullér')));
     const timeMode = exIsTime(ex, last);
     const assist = exIsAssist(ex, last);
@@ -871,7 +880,7 @@ function renderEditor(main, force){
       reps.addEventListener('keydown', ev => { if (ev.key==='Enter'){ ev.preventDefault(); wt.focus(); wt.select(); } });
       wt.addEventListener('keydown', ev => { if (ev.key==='Enter'){ ev.preventDefault(); const nxt = card.querySelectorAll('.setrow input')[(j+1)*2]; if (nxt){ nxt.focus(); nxt.select(); } else wt.blur(); } });
       setsEl.append(h('div',{class:'setrow'}, h('span',{class:'idx num'}, j+1), reps, h('span',{class:'x'},'×'), wt, h('span',{class:'unit'}, wtext ? '' : 'kg'),
-        h('button',{class:'rm', 'aria-label':'Fjern sæt', disabled:ro, onclick:()=>{ ex.sets.splice(j,1); saveEdit(0); render(true); }}, '–')));
+        h('button',{class:'rm', 'aria-label':'Fjern sæt', disabled:ro, onclick:()=>{ ex.sets.splice(j,1); saveEdit(0); syncProgram(); render(true); }}, '–')));
     });
     card.append(setsEl);
     setTimeout(updateProg, 0);
@@ -881,11 +890,11 @@ function renderEditor(main, force){
       h('button',{class:'btn sm'+(assist?' on':''), disabled:ro, 'aria-pressed':assist?'true':'false', title:'Assisteret øvelse: vægten skrives som minus (fjerner kropsvægt)', onclick:()=>{
         ex.assist = !assist; ex.sets.forEach(x => { if (String(x.weight||'').trim()){ const n = toNum(x.weight); if (n!=null) x.weight = ex.assist ? asNeg(String(Math.abs(n)).replace('.',',')) : String(Math.abs(n)).replace('.',','); } });
         const px = programEx(ex.name); if (px && px.assist!==ex.assist){ px.assist = ex.assist; saveClient(S.cid, 0); } saveEdit(0); render(true); }}, assist ? '− kg ✓' : '− kg'),
-      h('button',{class:'btn sm'+(timeMode?' on':''), disabled:ro, 'aria-pressed':timeMode?'true':'false', title:'Skriv tid i stedet for reps (tast f.eks. 130 for 1:30)', onclick:()=>{ ex.mode = timeMode ? 'reps' : 'time'; const day = (working().days||[]).find(d=>norm(d.name)===norm(s.dayName)); const px = day && (day.exercises||[]).find(x=>norm(x.name)===norm(ex.name)); if (px && px.mode!==ex.mode){ px.mode = ex.mode; saveClient(S.cid, 0); } saveEdit(0); render(true); }}, timeMode ? 'Tid ✓' : 'Tid'),
-      h('button',{class:'btn sm', disabled:ro, onclick:()=>{ ex.sets.push({reps:'',weight:''}); saveEdit(0); render(true); setTimeout(()=>{ const ins=card.querySelectorAll('.setrow input'); const t=ins[ins.length-2]; if(t) t.focus(); },0); }}, '+ Sæt'),
+      h('button',{class:'btn sm'+(timeMode?' on':''), disabled:ro, 'aria-pressed':timeMode?'true':'false', title:'Skriv tid i stedet for reps (tast f.eks. 130 for 1:30)', onclick:()=>{ ex.mode = timeMode ? 'reps' : 'time'; const day = programDay(); const px = day && (day.exercises||[]).find(x=>norm(x.name)===norm(ex.name)); if (px && px.mode!==ex.mode){ px.mode = ex.mode; saveClient(S.cid, 0); } saveEdit(0); render(true); }}, timeMode ? 'Tid ✓' : 'Tid'),
+      h('button',{class:'btn sm', disabled:ro, onclick:()=>{ ex.sets.push({reps:'',weight:''}); saveEdit(0); syncProgram(); render(true); setTimeout(()=>{ const ins=card.querySelectorAll('.setrow input'); const t=ins[ins.length-2]; if(t) t.focus(); },0); }}, '+ Sæt'),
       last ? h('button',{class:'btn sm', disabled:ro, onclick:()=>{ copyLast(ex, last); saveEdit(0); render(true); }}, 'Som sidst') : null,
       ex.note ? null : h('button',{class:'btn sm ghost', disabled:ro, onclick:()=>{ const ta = card.querySelector('textarea'); ta.hidden = false; ta.focus(); }}, 'Note'),
-      i < s.exercises.length-1 ? h('button',{class:'btn sm'+(ex.superset?' on':''), disabled:ro, 'aria-pressed':ex.superset?'true':'false', onclick:()=>{ ex.superset=!ex.superset; S.offers.push({ kind:'superset', newName: ex.name, value: ex.superset }); saveEdit(0); render(true); }}, ex.superset ? 'Superset ✓' : 'Superset') : null);
+      i < s.exercises.length-1 ? h('button',{class:'btn sm'+(ex.superset?' on':''), disabled:ro, 'aria-pressed':ex.superset?'true':'false', onclick:()=>{ ex.superset=!ex.superset; saveEdit(0); syncProgram(); render(true); }}, ex.superset ? 'Superset ✓' : 'Superset') : null);
     card.append(tools);
     card.append(h('textarea',{class:'sticky', hidden:!ex.note, placeholder:'Note til øvelsen (teknik, indstilling, smerte …). Den vises hver gang.', disabled:ro, 'aria-label':'Fast note til øvelsen',
       oninput:(ev)=>{ ex.note=ev.target.value; const px = programEx(ex.name); if (px){ px.note = ex.note; saveClient(S.cid, 800); } saveEdit(); }}, ex.note||''));
@@ -914,59 +923,43 @@ function renderEditor(main, force){
 
   function renameExercise(i, name){
     name = String(name||'').trim(); const ex = s.exercises[i]; if (name===ex.name) return;
-    const old = ex.name; ex.name = name; if (name) S.offers.push({ oldName: old, newName: name });
-    saveEdit(0); render(true);
+    const old = ex.name; ex.name = name;
+    // Byttes en øvelse ud, beholder den nye plads, sæt og superset i programmet
+    const day = programDay();
+    if (name && old && day && canSync() && !(day.exercises||[]).some(x=>norm(x.name)===norm(name))){
+      const px = (day.exercises||[]).find(x=>norm(x.name)===norm(old));
+      if (px) px.name = name;
+    }
+    saveEdit(0); syncProgram(); render(true);
   }
   function addExercise(name){
     name = String(name||'').trim(); if(!name) return;
     const last = lastFor(name, s.seq, e.sid);
-    s.exercises.push({ name, target:'', superset:false, sets: Array.from({length: last ? last.sets.length : 2}, ()=>({reps:'',weight:''})), note:'' });
-    S.offers.push({ oldName: null, newName: name }); saveEdit(0); render(true);
+    s.exercises.push({ name, target:'', superset:false, sets: Array.from({length: last ? last.sets.length : 2}, ()=>({reps:'',weight:''})), note: stickyFor(name) || '' });
+    saveEdit(0); syncProgram(); render(true);
   }
-  function programDay(){ const c = working(); return (c.days||[]).find(d => norm(d.name)===norm(s.dayName)) || null; }
-  function orderDiffers(day){
-    const progKeys = (day.exercises||[]).map(x=>norm(x.name)).filter(Boolean);
-    const sessKeys = s.exercises.map(x=>norm(x.name)).filter(k=>progKeys.includes(k));
-    const progF = progKeys.filter(k=>sessKeys.includes(k));
-    return JSON.stringify(sessKeys)!==JSON.stringify(progF);
+  function programDay(){ const days = working().days||[]; return (s.dayId && days.find(d => d.id===s.dayId)) || days.find(d => norm(d.name)===norm(s.dayName)) || null; }
+  // Kun den nyeste træning på en dag retter programmet. Ældre træninger kan rettes uden at ændre det.
+  function canSync(){
+    if (S.canWrite===false || s.imported) return false;
+    const day = programDay(); if (!day) return false;
+    return !S.list.some(x => x.id!==e.sid && (x.seq||0) > (s.seq||0) && sessionIsDay(x, day));
   }
-  function renderOffers(stack){
-    const day = programDay(); if (!day){ S.offers=[]; S.orderOffer=false; return; }
-    S.offers = S.offers.filter(o => {
-      if (!o.newName) return false;
-      const px = (day.exercises||[]).find(x=>norm(x.name)===norm(o.newName));
-      if (o.kind==='superset') return !!px && !!px.superset !== !!o.value;
-      return !px;
-    });
-    for (const o of S.offers){
-      const text = o.kind==='superset'
-        ? 'Også i programmet: '+o.newName+(o.value ? ' som superset med den næste øvelse?' : ' ikke længere som superset?')
-        : (o.oldName ? 'Også i programmet: byt '+o.oldName+' ud med '+o.newName+'?' : 'Tilføj '+o.newName+' til programmet for '+s.dayName+'?');
-      const box = h('div',{class:'banner row'}, h('span',{class:'grow'}, text),
-        h('button',{class:'btn sm primary', onclick:()=>{
-          if (o.kind==='superset'){ const px = (day.exercises||[]).find(x=>norm(x.name)===norm(o.newName)); if (px) px.superset = !!o.value; S.offers = S.offers.filter(x=>x!==o); saveClient(S.cid, 0); toast('Programmet er opdateret'); render(true); return; }
-          const tgt = o.oldName ? (day.exercises||[]).find(x=>norm(x.name)===norm(o.oldName)) : null;
-          const ex = s.exercises.find(x=>norm(x.name)===norm(o.newName));
-          if (tgt) tgt.name = o.newName; else { day.exercises = day.exercises||[]; day.exercises.push({ id:'e'+uid(), name:o.newName, sets: ex ? ex.sets.length : 2, reps:'', note:'', superset:false }); }
-          S.offers = S.offers.filter(x=>x!==o); saveClient(S.cid, 0); toast('Programmet er opdateret'); render(true);
-        }},'Ja'),
-        h('button',{class:'btn sm', onclick:()=>{ S.offers = S.offers.filter(x=>x!==o); render(true); }},'Nej'));
-      stack.append(box);
+  // Programmet for dagen følger træningen: samme øvelser, samme rækkefølge, samme antal sæt og supersets.
+  function syncProgram(){
+    if (!canSync()) return;
+    if (s.exercises.some(x => !norm(x.name))) return;   // vent til øvelsen har fået et navn
+    const day = programDay(); const pool = (day.exercises||[]).slice(); const out = [];
+    for (const ex of s.exercises){
+      const k = norm(ex.name); const idx = pool.findIndex(x => norm(x.name)===k);
+      const px = idx>=0 ? Object.assign({}, pool.splice(idx,1)[0]) : { id:'e'+uid(), name:ex.name, sets:1, reps:ex.target||'', note:ex.note||'' };
+      px.sets = Math.max(1, (ex.sets||[]).length); px.superset = !!ex.superset;
+      for (const f of ['mode','assist','wtext']) if (ex[f]!==undefined && ex[f]!==null) px[f] = ex[f];
+      out.push(px);
     }
-    if (S.orderOffer && orderDiffers(day)){
-      const box = h('div',{class:'banner row'}, h('span',{class:'grow'}, 'Gem den nye rækkefølge i programmet for '+s.dayName+'?'),
-        h('button',{class:'btn sm primary', onclick:()=>{ applyOrder(day, s); S.orderOffer=false; saveClient(S.cid, 0); toast('Rækkefølgen er gemt i programmet'); render(true); }},'Ja'),
-        h('button',{class:'btn sm', onclick:()=>{ S.orderOffer=false; render(true); }},'Nej'));
-      stack.append(box);
-    } else if (S.orderOffer) S.orderOffer = false;
+    if (JSON.stringify(out)===JSON.stringify(day.exercises||[])) return;
+    day.exercises = out; saveClient(S.cid, 0);
   }
-}
-function applyOrder(day, s){
-  const byKey = new Map(); for (const x of day.exercises||[]){ const k=norm(x.name); if (k && !byKey.has(k)) byKey.set(k, x); }
-  const out = [], used = new Set();
-  for (const x of s.exercises){ const k=norm(x.name); if (k && byKey.has(k) && !used.has(k)){ out.push(byKey.get(k)); used.add(k); } }
-  for (const x of day.exercises||[]){ const k=norm(x.name); if (!k || !used.has(k)){ out.push(x); if (k) used.add(k); } }
-  day.exercises = out;
 }
 function copyLast(ex, last){
   last.sets.forEach((ls, j) => { if (!ex.sets[j]) ex.sets[j] = {reps:'',weight:''}; if (!hasVal(ex.sets[j])) ex.sets[j] = { reps:String(ls.reps||''), weight:String(ls.weight||'') }; });
@@ -975,7 +968,7 @@ function deleteSession(){
   const e = S.edit; if(!e) return;
   const q = queue.get(spath(S.cid,e.sid)); if (q){ clearTimeout(q.timer); q.dirty=false; }
   del(spath(S.cid,e.sid)); S.sessions.delete(e.sid); rebuildList();
-  S.edit=null; S.confirm=null; S.offers=[]; S.orderOffer=false; S.tab='history'; recomputeLast(S.cid); toast('Træningen er slettet'); render(true);
+  S.edit=null; S.confirm=null; S.tab='history'; recomputeLast(S.cid); toast('Træningen er slettet'); render(true);
 }
 
 // --- program editor ---
@@ -987,13 +980,18 @@ function renderProgram(main, force){
   if (!(c.days||[]).length) stack.append(h('div',{class:'empty'}, h('h2',null,'Ingen dage endnu'), 'Tilføj den første dag herunder.'));
   (c.days||[]).forEach((d, di) => {
     const dayEl = h('div',{class:'day'});
-    const nameInp = h('input',{value:d.name, placeholder:'Navn på dag', disabled:ro, 'aria-label':'Navn på dag', onchange:(ev)=>{ d.name = ev.target.value.trim() || d.name; ev.target.value=d.name; saveClient(); }});
+    const nameInp = h('input',{value:d.name, placeholder:'Navn på dag', disabled:ro, 'aria-label':'Navn på dag', onchange:(ev)=>{ const old = d.name; d.name = ev.target.value.trim() || d.name; ev.target.value = d.name; if (!d.id) d.id = 'd'+uid();
+      if (norm(old)!==norm(d.name) && !c.days.some(x => x!==d && norm(x.name)===norm(old))){
+        for (const [sid, x] of S.sessions) if (norm(x.dayName)===norm(old) && (!x.dayId || x.dayId===d.id)){ x.dayName = d.name; x.dayId = d.id; save(spath(S.cid, sid), x, 0); }
+        rebuildList();
+      }
+      saveClient(); }});
     dayEl.append(h('div',{class:'dhead'}, nameInp,
       h('button',{class:'mv', disabled:ro||di===0, 'aria-label':'Flyt dag op', onclick:()=>{ move(c.days, di, -1); saveClient(); render(true); }}, '↑'),
       h('button',{class:'mv', disabled:ro||di===c.days.length-1, 'aria-label':'Flyt dag ned', onclick:()=>{ move(c.days, di, 1); saveClient(); render(true); }}, '↓')));
     const rows = (d.exercises||[]).map((ex, ei) => {
       const row = h('div',{class:'prow'});
-      const nameWrap = suggestInput({value:ex.name, placeholder:'Øvelse', disabled:ro, autocomplete:'off', 'aria-label':'Øvelse', onchange:(ev)=>{ ex.name = ev.target.value.trim(); saveClient(); }}, (n)=>{ ex.name=n; saveClient(); });
+      const nameWrap = suggestInput({value:ex.name, placeholder:'Øvelse', disabled:ro, autocomplete:'off', 'aria-label':'Øvelse', oninput:(ev)=>{ ex.name = ev.target.value; saveClient(); }, onchange:(ev)=>{ ex.name = ev.target.value.trim(); saveClient(); }}, (n)=>{ ex.name=n; saveClient(); });
       row.append(h('div',{class:'pname'}, nameWrap),
         h('div',{class:'row', style:'flex-wrap:nowrap;gap:4px'},
           h('button',{class:'mv', disabled:ro||ei===0, 'aria-label':'Flyt op', onclick:()=>{ move(d.exercises, ei, -1); saveClient(); render(true); }}, '↑'),
@@ -1145,7 +1143,7 @@ function route(){
   if (cid !== S.cid){
     if (S.unsub){ S.unsub(); S.unsub=null; }
     flushAll(); dropWork(S.cid);
-    S.cid = cid; S.sessions = new Map(); S.list=[]; S.sessionsLoaded=false; S.edit=null; S.summary=null; S.offers=[]; S.orderOffer=false; S.menu=false; S.confirm=null; S.expanded=new Set(); S.histEx='';
+    S.cid = cid; S.sessions = new Map(); S.list=[]; S.sessionsLoaded=false; S.edit=null; S.summary=null; S.menu=false; S.confirm=null; S.expanded=new Set(); S.histEx='';
     if (cid && S.tab!=='program') S.tab = 'train';
     if (cid && S.db) subscribeSessions(cid);
   }
@@ -1210,7 +1208,7 @@ async function syncRepoPrograms(){
           if (hit){
             const cur = hit.data(); const days = (cur.days||[]).slice(); const ids = new Set(days.map(d => d.id));
             const extra = (c.days||[]).filter(d => d && !ids.has(d.id));
-            if (extra.length){ await S.db.doc('clients/'+hit.id).update({ days: days.concat(extra) }); added++; }
+            if (extra.length){ await S.db.doc('clients/'+hit.id).update({ days: days.concat(extra) }); const w = S.work[hit.id]; if (w){ w.days = (w.days||[]).concat(extra.filter(x => !(w.days||[]).some(y => y.id===x.id))); } added++; }
             continue;
           }
         }
