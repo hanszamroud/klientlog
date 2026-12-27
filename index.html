@@ -228,6 +228,31 @@ table.ex td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 @media (min-width:600px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.show{opacity:1}
+.tabs button{font-size:14px;padding:9px 2px}
+.rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;background:var(--fg);color:var(--bg);border-radius:14px;padding:8px 10px 8px 14px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:94vw}
+.rest .t{font-family:var(--font-display);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;min-width:58px}
+.rest .n{font-size:12px;opacity:.75;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rest button{color:inherit;border:1px solid currentColor;border-radius:9px;padding:6px 9px;font-size:13px;font-weight:600;opacity:.9}
+.rest.done{background:var(--accent);color:var(--accent-fg)}
+.cal{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal .hd b{font-family:var(--font-display);font-size:19px;text-transform:uppercase}
+.cal .hd button{padding:6px 12px;font-size:20px;color:var(--muted)}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dow{font-size:11px;color:var(--muted);text-transform:uppercase}
+.cal .cd{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px;color:var(--muted);max-height:44px;justify-self:center;width:100%;max-width:44px}
+.cal .cd.on{background:var(--accent);color:var(--accent-fg);font-weight:600}
+.cal .cd.today{box-shadow:inset 0 0 0 2px var(--line)}
+.cal .cd.on.today{box-shadow:inset 0 0 0 2px var(--fg)}
+.prow2{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+.prow2 .nm{font-weight:600}
+.prow2 .sub{font-size:12px;color:var(--muted)}
+.prow2 .val{text-align:right;white-space:nowrap;font-size:13px;color:var(--muted)}
+.prow2 .val b{display:block;font-size:14px;color:var(--fg)}
+.prow2 .val b.up{color:var(--accent)}
+.warm{font-size:13px;color:var(--muted);margin:0 0 8px 6px}
+.warm b{color:var(--fg);font-weight:500}
+select.restsel{padding:6px 4px;font-size:13px;border-radius:9px}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media (min-width:600px){
   .setrow{grid-template-columns:26px 110px 18px 120px 30px 34px}
@@ -389,6 +414,68 @@ function recordsFor(ex, best, timeMode){
   const v = exVolume((ex.sets||[]).filter(hasVal)); if (v!=null && best.vol!=null && v>best.vol) out.list.push('største volumen '+fmtNum(Math.round(v))+' kg');
   return out;
 }
+// Bedste værdier i én logget øvelse: est. 1RM, tungeste vægt og flest reps/længste tid
+function exMetric(e){
+  let rm=null, r=null, w=null;
+  for (const x of (e.sets||[]).filter(hasVal)){ const v=e1rm(x); if (v!=null && (rm==null||v>rm)) rm=v; const rv=repVal(x.reps); if (rv!=null && (r==null||rv>r)) r=rv; const wv=toNum(x.weight); if (wv!=null && wv>0 && (w==null||wv>w)) w=wv; }
+  return { rm, r, w };
+}
+// Hele forløbet for en øvelse i tidsrækkefølge. extra = den træning der er i gang.
+function exSeries(name, beforeSeq, excludeId, extra){
+  const k = norm(name), items = [];
+  for (let i=S.list.length-1; i>=0; i--){ const s = S.list[i]; if (s.id===excludeId || (beforeSeq!=null && (s.seq||0) >= beforeSeq)) continue;
+    const e = (s.exercises||[]).find(x => norm(x.name)===k && (x.sets||[]).some(hasVal)); if (e) items.push({ s, e, m: exMetric(e) }); }
+  if (extra && (extra.sets||[]).some(hasVal)) items.push({ s:null, e:extra, m: exMetric(extra) });
+  const kind = items.some(x=>x.m.rm!=null) ? 'rm' : items.some(x=>x.m.w!=null) ? 'w' : 'r';
+  const tm = kind==='r' && items.some(x => x.e.mode==='time' || (x.e.sets||[]).some(y=>isTimeStr(y.reps)));
+  const val = m => m[kind]==null ? null : kind==='rm' ? Math.round(m.rm*10)/10 : m[kind];
+  const pts = items.filter(x=>x.m[kind]!=null).map(x => ({ v: val(x.m), label: x.s ? (x.s.date ? parseISO(x.s.date).getDate()+'/'+(parseISO(x.s.date).getMonth()+1) : 'u'+x.s.week) : 'nu' }));
+  return { kind, tm, val, unit: kind==='r' ? (tm ? ' s' : '') : ' kg', label: kind==='rm' ? 'est. 1RM' : kind==='w' ? 'tungeste sæt' : tm ? 'længste tid' : 'flest reps', pts, n: items.length };
+}
+function pctChange(from, to){ return from ? Math.round((to-from)/Math.abs(from)*100) : null; }
+
+// ---------- hviletimer ----------
+const Rest = { end:0, total:0, t:null, el:null, ctx:null, done:false, doneAt:0, name:'' };
+const timed = new WeakSet();   // sæt der allerede har startet en pause
+const REST_OPTS = [0,30,45,60,90,120,150,180,240,300];
+function restDefault(){ try { const v = parseInt(localStorage.getItem('klientlog-rest'), 10); return isFinite(v) ? v : 120; } catch(e){ return 120; } }
+function restLabel(v){ return v ? fmtSec(v).replace(/s$/,' sek') : 'fra'; }
+function unlockAudio(){ try { if (!Rest.ctx){ const AC = window.AudioContext || window.webkitAudioContext; if (AC) Rest.ctx = new AC(); } if (Rest.ctx && Rest.ctx.state==='suspended') Rest.ctx.resume(); } catch(e){} }
+document.addEventListener('pointerdown', unlockAudio, true);
+function beep(){
+  try { const c = Rest.ctx; if (c) [0, 0.28, 0.56].forEach(d => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; o.connect(g); g.connect(c.destination); const t = c.currentTime + d;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.2); o.start(t); o.stop(t+0.22); }); } catch(e){}
+  try { if (navigator.vibrate) navigator.vibrate([200,100,200]); } catch(e){}
+}
+function startRest(sec, name){ if (!sec) return; Rest.total = sec; Rest.end = Date.now() + sec*1000; Rest.name = name||''; Rest.done = false; clearInterval(Rest.t); Rest.t = setInterval(drawRest, 250); drawRest(); }
+function stopRest(){ clearInterval(Rest.t); Rest.t = null; Rest.end = 0; if (Rest.el) Rest.el.hidden = true; }
+function drawRest(){
+  if (!Rest.el){
+    Rest.el = h('div',{class:'rest', role:'timer', hidden:true}, h('span',{class:'t'}), h('span',{class:'n'}),
+      h('button',{type:'button', 'aria-label':'15 sekunder mindre', onclick:()=>{ Rest.end -= 15000; drawRest(); }}, '−15'),
+      h('button',{type:'button', 'aria-label':'15 sekunder mere', onclick:()=>{ if (Rest.done){ Rest.done=false; Rest.end = Date.now(); } Rest.end += 15000; drawRest(); }}, '+15'),
+      h('button',{type:'button', 'aria-label':'Stop pausen', onclick:stopRest}, '×'));
+    document.body.appendChild(Rest.el);
+  }
+  if (!Rest.end) return;
+  const left = Math.ceil((Rest.end - Date.now())/1000); const el = Rest.el; el.hidden = false;
+  if (left <= 0){
+    if (!Rest.done){ Rest.done = true; Rest.doneAt = Date.now(); beep(); }
+    el.classList.add('done'); el.querySelector('.t').textContent = 'Klar'; el.querySelector('.n').textContent = 'Pausen er slut';
+    if (Date.now() - Rest.doneAt > 10000) stopRest();
+    return;
+  }
+  el.classList.remove('done'); el.querySelector('.t').textContent = Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); el.querySelector('.n').textContent = 'Pause · '+Rest.name;
+}
+// Skærmen holdes tændt mens en træning er åben (hvor telefonen understøtter det)
+let wake = null;
+async function holdAwake(on){
+  try {
+    if (on){ if (!wake && navigator.wakeLock && document.visibilityState==='visible'){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', ()=>{ wake = null; }); } }
+    else if (wake){ const w = wake; wake = null; await w.release(); }
+  } catch(e){ wake = null; }
+}
+document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible' && S.edit) holdAwake(true); });
 function fmtNum(n){ return String(n).replace('.', ','); }
 function fmtSec(t){ return t>=60 ? Math.floor(t/60)+':'+String(t%60).padStart(2,'0') : t+'s'; }
 function programPreview(exs){ return groupExercises(exs||[]).map(g => g.items.map(x=>x.ex.name).join(' + ')).join(' · '); }
@@ -400,7 +487,7 @@ const S = {
   clients:new Map(), clientsLoaded:false, work:{},
   cid:null, tab:'train', sessions:new Map(), list:[], sessionsLoaded:false, unsub:null,
   edit:null, mounted:null, confirm:null, offers:[], orderOffer:false,
-  histMode:'sessions', histEx:'', histMetric:'', summary:null, expanded:new Set(), search:'', showArchived:false, menu:false
+  histMode:'sessions', histEx:'', progDetail:false, calMonth:null, charts:new Set(), warm:new Set(), histMetric:'', summary:null, expanded:new Set(), search:'', showArchived:false, menu:false
 };
 const cpath = cid => 'clients/'+cid;
 const spath = (cid, sid) => 'clients/'+cid+'/sessions/'+sid;
@@ -540,6 +627,7 @@ function render(force){
   if (S.summary) { S.mounted=null; renderSummary(main); }
   else if (S.tab==='train') { S.mounted=null; renderDayPicker(main); }
   else if (S.tab==='program') renderProgram(main, force);
+  else if (S.tab==='progress') { S.mounted=null; renderProgress(main); }
   else { S.mounted=null; renderHistory(main); }
 }
 function renderTop(){
@@ -588,7 +676,7 @@ function renderHome(main){
             S.local ? h('label',{class:'btn sm', for:'impFile'}, 'Importér backup', h('input',{type:'file', id:'impFile', accept:'.json,application/json', hidden:true, onchange:(ev)=>{ const f=ev.target.files&&ev.target.files[0]; ev.target.value=''; if (f) importBackup(f); }})) : null)
         : h('div',{class:'small muted'},'Eksport er ikke tilgængelig i denne visning. Åbn appen på claude.ai og prøv igen.'),
       h('div',{class:'small muted', id:'expStatus', style:'margin-top:8px'}, S.expStatus||'')),
-    h('div',{class:'small muted', style:'text-align:center'}, 'Version 27.12')
+    h('div',{class:'small muted', style:'text-align:center'}, 'Version 27.12b')
   ));
 }
 let exporting = false;
@@ -757,8 +845,8 @@ function renderSummary(main){
   main.replaceChildren(stack);
 }
 function tabs(){
-  const mk = (id,label)=>h('button',{class:S.tab===id?'on':'', onclick:()=>{ if (S.tab!==id || S.summary){ S.summary=null; dropWork(); S.tab=id; S.menu=false; S.confirm=null; render(true); window.scrollTo(0,0); } }}, label);
-  return h('div',{class:'tabs'}, mk('train','Træn'), mk('program','Program'), mk('history','Historik'));
+  const mk = (id,label)=>h('button',{class:S.tab===id?'on':'', onclick:()=>{ if (S.tab!==id || S.summary){ S.summary=null; dropWork(); S.tab=id; S.progDetail=false; S.menu=false; S.confirm=null; render(true); window.scrollTo(0,0); } }}, label);
+  return h('div',{class:'tabs'}, mk('train','Træn'), mk('program','Program'), mk('history','Historik'), mk('progress','Fremgang'));
 }
 
 // --- day picker ---
@@ -787,14 +875,15 @@ function setsSummary(s){ return (s.exercises||[]).filter(e=>(e.sets||[]).some(ha
 function startSession(day){
   const now = Date.now();
   const s = { dayName: day.name, dayId: day.id||null, date: todayISO(), week:null, seq: now, imported:false, createdAt:new Date().toISOString(), note:'',
-    exercises: (day.exercises||[]).map(e => ({ name:e.name, target:e.reps||'', superset: !!e.superset, mode: e.mode, assist: e.assist, wtext: e.wtext, sets: Array.from({length: Math.max(1, e.sets||1)}, ()=>({reps:'',weight:''})), note: stickyFor(e.name) || '' })) };
+    exercises: (day.exercises||[]).map(e => ({ name:e.name, target:e.reps||'', superset: !!e.superset, mode: e.mode, assist: e.assist, wtext: e.wtext, rest: e.rest, sets: Array.from({length: Math.max(1, e.sets||1)}, ()=>({reps:'',weight:''})), note: stickyFor(e.name) || '' })) };
   const sid = 's'+now.toString(36);
   S.edit = { sid, s: clone(s), persisted:false }; S.menu=false; S.confirm=null; render(true);
   window.scrollTo(0,0);
 }
-function openEditor(sid){ const s = S.sessions.get(sid); if(!s) return; S.edit = { sid, s: clone(s), persisted:true }; S.menu=false; S.confirm=null; render(true); window.scrollTo(0,0); }
+function openEditor(sid){ const s = S.sessions.get(sid); if(!s) return; S.edit = { sid, s: clone(s), persisted:true }; for (const x of S.edit.s.exercises||[]) for (const st of x.sets||[]) if (String(st.reps||'').trim()) timed.add(st); S.menu=false; S.confirm=null; render(true); window.scrollTo(0,0); }
 function closeEditor(){
   const e = S.edit; if(!e) return;
+  stopRest(); holdAwake(false);
   flushAll();
   if (!meaningful(e.s) && !e.s.imported){
     if (e.persisted){ del(spath(S.cid,e.sid)); S.sessions.delete(e.sid); rebuildList(); recomputeLast(S.cid); toast('Tom træning fjernet'); }
@@ -817,6 +906,8 @@ function renderEditor(main, force){
   if (S.mounted===key && !force) return;
   S.mounted = key;
   const s = e.s; const ro = S.canWrite===false;
+  const live = !ro && s.date===todayISO() && !s.imported;   // hviletimer og tændt skærm kun for dagens træning
+  holdAwake(live);
   const stack = h('div',{class:'stack'});
   if (S.menu) stack.append(clientMenu());
   const dateInp = h('input',{type:'date', value:s.date||'', disabled:ro, 'aria-label':'Dato', onchange:(ev)=>{ const nd = ev.target.value || s.date; if (nd===s.date) return; s.date = nd;
@@ -856,11 +947,41 @@ function renderEditor(main, force){
     else lastEl.append(ex.name ? 'Ikke logget før' : '');
     if (ex.target) lastEl.append(h('span',null, ' · mål ', h('b',null, ex.target)));
     card.append(lastEl);
+    const ser = exSeries(ex.name, s.seq, e.sid);
+    const sinceEl = h('span',{class:'prog', hidden:true});
+    if (best.n){
+      const parts = [];
+      if (best.w!=null) parts.push((best.w<0 ? 'mindst assistance ' : 'tungeste ')+fmtNum(best.w)+' kg');
+      if (best.rm!=null) parts.push('est. 1RM '+fmtNum(Math.round(best.rm*10)/10)+' kg');
+      if (best.w==null && best.r!=null) parts.push(timeMode ? 'længste '+fmtSec(best.r) : 'flest reps '+best.r);
+      card.append(h('div',{class:'last'}, 'Bedst ('+plural(best.n,'gang','gange')+'): ', h('b',null, parts.join(' · ') || '–'), sinceEl));
+    }
+    const chartKey = norm(ex.name);
+    if (S.charts.has(chartKey)){
+      const cs = exSeries(ex.name, s.seq, e.sid, ex);
+      card.append(cs.pts.length >= 2 ? h('div',{style:'margin:0 0 8px'}, h('div',{class:'small muted', style:'margin:0 0 4px 6px'}, 'Udvikling · '+cs.label), lineChart(cs.pts, cs.unit))
+        : h('div',{class:'warm'}, 'Grafen kommer når øvelsen er logget mindst to gange.'));
+    }
+    const warmEl = h('div',{class:'warm', hidden:true}); card.append(warmEl);
+    const drawWarm = () => {
+      if (!S.warm.has(chartKey)){ warmEl.hidden = true; return; }
+      warmEl.hidden = false;
+      let base = null; for (const x of ex.sets){ const w = toNum(x.weight); if (w!=null && w>0){ base = w; break; } }
+      if (base==null && last) for (const x of last.sets){ const w = toNum(x.weight); if (w!=null && w>0){ base = w; break; } }
+      if (base==null){ warmEl.textContent = 'Opvarmning: skriv arbejdsvægten i første sæt, så kommer forslaget.'; return; }
+      const step = base >= 20 ? 2.5 : 1; const seen = new Set(); const out = [];
+      for (const [pc, reps] of [[0.5,8],[0.7,4],[0.85,2]]){ const w = Math.round(base*pc/step)*step; if (w < step || w >= base || seen.has(w)) continue; seen.add(w); out.push(fmtNum(w)+' kg × '+reps); }
+      warmEl.replaceChildren('Opvarmning til '+fmtNum(base)+' kg: ', h('b',null, out.length ? out.join(' · ') : 'ikke nødvendig ved så let vægt'));
+    };
     const noteSlot = h('div'); card.append(noteSlot);
     const setsEl = h('div',{class:'sets'});
     const updateProg = () => {
       const recs = recordsFor(ex, best, timeMode);
       card.querySelectorAll('.setrow').forEach((row, j) => { const idx = row.querySelector('.idx'); const pr = recs.sets[j]; idx.classList.toggle('pr', !!pr); idx.textContent = pr ? 'PR' : String(j+1); idx.title = pr ? 'Ny rekord' : ''; });
+      drawWarm();
+      const curM = exMetric(ex), cur = ser.val(curM), start = ser.pts.length ? ser.pts[0].v : null;
+      const pc = cur!=null && start!=null ? pctChange(start, cur) : null;
+      sinceEl.hidden = !pc; if (pc){ sinceEl.textContent = (pc>0 ? '▲ +' : '▼ ')+pc+' % siden start'; sinceEl.classList.toggle('down', pc<0); }
       if (!last) return;
       card.querySelectorAll('.setrow').forEach((row, j) => { const st = ex.sets[j]; const better = st && setBetter(st, last.sets[j]); row.querySelectorAll('input').forEach(i => i.classList.toggle('up', !!better)); });
       const cv = exVolume(ex.sets), pv = exVolume(last.sets), cr = exReps(ex.sets), pr = exReps(last.sets);
@@ -879,8 +1000,15 @@ function renderEditor(main, force){
         oninput:(ev)=>{ let v = ev.target.value; if (assist && !wtext){ const n = asNeg(v); if (n !== v){ ev.target.value = n; v = n; } } st.weight=v; saveEdit(); updateProg(); }});
       reps.addEventListener('keydown', ev => { if (ev.key==='Enter'){ ev.preventDefault(); wt.focus(); wt.select(); } });
       wt.addEventListener('keydown', ev => { if (ev.key==='Enter'){ ev.preventDefault(); const nxt = card.querySelectorAll('.setrow input')[(j+1)*2]; if (nxt){ nxt.focus(); nxt.select(); } else wt.blur(); } });
-      setsEl.append(h('div',{class:'setrow'}, h('span',{class:'idx num'}, j+1), reps, h('span',{class:'x'},'×'), wt, h('span',{class:'unit'}, wtext ? '' : 'kg'),
-        h('button',{class:'rm', 'aria-label':'Fjern sæt', disabled:ro, onclick:()=>{ ex.sets.splice(j,1); saveEdit(0); syncProgram(); render(true); }}, '–')));
+      const row = h('div',{class:'setrow'}, h('span',{class:'idx num'}, j+1), reps, h('span',{class:'x'},'×'), wt, h('span',{class:'unit'}, wtext ? '' : 'kg'),
+        h('button',{class:'rm', 'aria-label':'Fjern sæt', disabled:ro, onclick:()=>{ ex.sets.splice(j,1); saveEdit(0); syncProgram(); render(true); }}, '–'));
+      setsEl.append(row);
+      // Pausen starter når sættet er udfyldt og feltet forlades. I et superset først efter den sidste øvelse.
+      if (live) row.addEventListener('focusout', () => setTimeout(() => {
+        if (row.contains(document.activeElement) || !String(st.reps||'').trim() || timed.has(st)) return;
+        timed.add(st); if (ex.superset && i < s.exercises.length-1) return;
+        startRest(ex.rest!=null ? ex.rest : restDefault(), ex.name);
+      }, 0));
     });
     card.append(setsEl);
     setTimeout(updateProg, 0);
@@ -892,6 +1020,10 @@ function renderEditor(main, force){
         const px = programEx(ex.name); if (px && px.assist!==ex.assist){ px.assist = ex.assist; saveClient(S.cid, 0); } saveEdit(0); render(true); }}, assist ? '− kg ✓' : '− kg'),
       h('button',{class:'btn sm'+(timeMode?' on':''), disabled:ro, 'aria-pressed':timeMode?'true':'false', title:'Skriv tid i stedet for reps (tast f.eks. 130 for 1:30)', onclick:()=>{ ex.mode = timeMode ? 'reps' : 'time'; const day = programDay(); const px = day && (day.exercises||[]).find(x=>norm(x.name)===norm(ex.name)); if (px && px.mode!==ex.mode){ px.mode = ex.mode; saveClient(S.cid, 0); } saveEdit(0); render(true); }}, timeMode ? 'Tid ✓' : 'Tid'),
       h('button',{class:'btn sm', disabled:ro, onclick:()=>{ ex.sets.push({reps:'',weight:''}); saveEdit(0); syncProgram(); render(true); setTimeout(()=>{ const ins=card.querySelectorAll('.setrow input'); const t=ins[ins.length-2]; if(t) t.focus(); },0); }}, '+ Sæt'),
+      best.n ? h('button',{class:'btn sm'+(S.charts.has(chartKey)?' on':''), 'aria-pressed':S.charts.has(chartKey)?'true':'false', onclick:()=>{ if (S.charts.has(chartKey)) S.charts.delete(chartKey); else S.charts.add(chartKey); render(true); }}, 'Graf') : null,
+      (!timeMode && !wtext && !assist) ? h('button',{class:'btn sm'+(S.warm.has(chartKey)?' on':''), 'aria-pressed':S.warm.has(chartKey)?'true':'false', title:'Forslag til opvarmningssæt', onclick:(ev)=>{ if (S.warm.has(chartKey)) S.warm.delete(chartKey); else S.warm.add(chartKey); ev.currentTarget.classList.toggle('on', S.warm.has(chartKey)); drawWarm(); }}, 'Opvarmning') : null,
+      h('select',{class:'restsel', disabled:ro, 'aria-label':'Pause efter sæt', title:'Pause efter hvert sæt', onchange:(ev)=>{ ex.rest = +ev.target.value; saveEdit(0); if (canSync()){ const px = (programDay().exercises||[]).find(x=>norm(x.name)===norm(ex.name)); if (px && px.rest!==ex.rest){ px.rest = ex.rest; saveClient(S.cid, 0); } } }},
+        REST_OPTS.map(v => h('option',{value:String(v), selected: v===(ex.rest!=null ? ex.rest : restDefault())}, 'Pause '+restLabel(v)))),
       last ? h('button',{class:'btn sm', disabled:ro, onclick:()=>{ copyLast(ex, last); saveEdit(0); render(true); }}, 'Som sidst') : null,
       ex.note ? null : h('button',{class:'btn sm ghost', disabled:ro, onclick:()=>{ const ta = card.querySelector('textarea'); ta.hidden = false; ta.focus(); }}, 'Note'),
       i < s.exercises.length-1 ? h('button',{class:'btn sm'+(ex.superset?' on':''), disabled:ro, 'aria-pressed':ex.superset?'true':'false', onclick:()=>{ ex.superset=!ex.superset; saveEdit(0); syncProgram(); render(true); }}, ex.superset ? 'Superset ✓' : 'Superset') : null);
@@ -954,7 +1086,7 @@ function renderEditor(main, force){
       const k = norm(ex.name); const idx = pool.findIndex(x => norm(x.name)===k);
       const px = idx>=0 ? Object.assign({}, pool.splice(idx,1)[0]) : { id:'e'+uid(), name:ex.name, sets:1, reps:ex.target||'', note:ex.note||'' };
       px.sets = Math.max(1, (ex.sets||[]).length); px.superset = !!ex.superset;
-      for (const f of ['mode','assist','wtext']) if (ex[f]!==undefined && ex[f]!==null) px[f] = ex[f];
+      for (const f of ['mode','assist','wtext','rest']) if (ex[f]!==undefined && ex[f]!==null) px[f] = ex[f];
       out.push(px);
     }
     if (JSON.stringify(out)===JSON.stringify(day.exercises||[])) return;
@@ -967,7 +1099,7 @@ function copyLast(ex, last){
 function deleteSession(){
   const e = S.edit; if(!e) return;
   const q = queue.get(spath(S.cid,e.sid)); if (q){ clearTimeout(q.timer); q.dirty=false; }
-  del(spath(S.cid,e.sid)); S.sessions.delete(e.sid); rebuildList();
+  del(spath(S.cid,e.sid)); S.sessions.delete(e.sid); rebuildList(); stopRest(); holdAwake(false);
   S.edit=null; S.confirm=null; S.tab='history'; recomputeLast(S.cid); toast('Træningen er slettet'); render(true);
 }
 
@@ -1030,15 +1162,68 @@ function move(arr, i, dir){ const j=i+dir; if (j<0||j>=arr.length) return; const
 function renderHistory(main){
   const stack = h('div',{class:'stack'});
   if (S.menu) stack.append(clientMenu());
-  const seg = h('div',{class:'row'}, h('div',{class:'seg'},
-    h('button',{class:S.histMode==='sessions'?'on':'', onclick:()=>{ S.histMode='sessions'; render(); }},'Træninger'),
-    h('button',{class:S.histMode==='exercise'?'on':'', onclick:()=>{ S.histMode='exercise'; render(); }},'Pr. øvelse')),
-    h('span',{class:'small muted grow', style:'text-align:right'}, plural(S.list.length,'træning','træninger')));
-  stack.append(seg);
+  stack.append(calendar());
   if (!S.sessionsLoaded) stack.append(h('div',{class:'empty'},'Henter historik …'));
   else if (!S.list.length) stack.append(h('div',{class:'empty'}, h('h2',null,'Ingen træninger endnu'), 'Start den første under Træn.'));
-  else if (S.histMode==='sessions') renderSessions(stack);
-  else renderPerExercise(stack);
+  else renderSessions(stack);
+  main.replaceChildren(tabs(), stack);
+}
+function calendar(){
+  const now = new Date(); const cur = S.calMonth || (now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'));
+  const [y, m] = cur.split('-').map(Number); const first = new Date(y, m-1, 1); const days = new Date(y, m, 0).getDate();
+  const byDate = new Map(); for (const s of S.list) if (s.date && logged(s)){ if (!byDate.has(s.date)) byDate.set(s.date, []); byDate.get(s.date).push(s); }
+  const shift = d => { const t = new Date(y, m-1+d, 1); S.calMonth = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0'); render(); };
+  const grid = h('div',{class:'grid'}, ['man','tir','ons','tor','fre','lør','søn'].map(d => h('div',{class:'dow'}, d)));
+  for (let i=0; i<(first.getDay()+6)%7; i++) grid.append(h('div'));
+  let n = 0; const today = todayISO();
+  for (let d=1; d<=days; d++){
+    const iso = y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'); const ss = byDate.get(iso);
+    if (ss){ n += ss.length; grid.append(h('button',{class:'cd on'+(iso===today?' today':''), type:'button', 'aria-label':fmtDate(iso, true)+': '+ss.map(x=>x.dayName||'Træning').join(', '), onclick:()=>{ for (const x of ss) S.expanded.add(x.id); render(); const el = document.getElementById('h-'+ss[0].id); if (el) el.scrollIntoView({block:'center'}); }}, d)); }
+    else grid.append(h('div',{class:'cd'+(iso===today?' today':'')}, d));
+  }
+  const names = ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+  return h('div',{class:'cal'}, h('div',{class:'hd'}, h('button',{type:'button', 'aria-label':'Forrige måned', onclick:()=>shift(-1)}, '‹'),
+    h('div',{style:'text-align:center'}, h('b',null, names[m-1]+' '+y), h('div',{class:'small muted'}, plural(n,'træning','træninger')+' · '+S.list.filter(logged).length+' i alt')),
+    h('button',{type:'button', 'aria-label':'Næste måned', onclick:()=>shift(1)}, '›')), grid);
+}
+// --- fremgang ---
+function renderProgress(main){
+  const stack = h('div',{class:'stack'});
+  if (S.menu) stack.append(clientMenu());
+  const done = S.list.filter(logged);
+  if (!S.sessionsLoaded){ stack.append(h('div',{class:'empty'},'Henter historik …')); main.replaceChildren(tabs(), stack); return; }
+  if (!done.length){ stack.append(h('div',{class:'empty'}, h('h2',null,'Ingen træninger endnu'), 'Fremgangen vises her, når den første træning er logget.')); main.replaceChildren(tabs(), stack); return; }
+  if (S.progDetail){
+    stack.append(h('button',{class:'btn sm', style:'align-self:flex-start', onclick:()=>{ S.progDetail=false; render(); window.scrollTo(0,0); }}, '‹ Alle øvelser'));
+    renderPerExercise(stack); main.replaceChildren(tabs(), stack); return;
+  }
+  // øvelser: fra første gang til nu, målt på hele historikken
+  const names = new Map(); for (const s of S.list) for (const e of s.exercises||[]){ const k = norm(e.name); if (k && (e.sets||[]).some(hasVal) && !names.has(k)) names.set(k, e.name); }
+  const rows = [...names.entries()].map(([k, name]) => { const ser = exSeries(name); const v = ser.pts.map(p=>p.v);
+    return { k, name, ser, n: ser.n, first: v[0], last: v[v.length-1], best: v.length ? Math.max(...v) : null, pc: v.length >= 2 ? pctChange(v[0], v[v.length-1]) : null }; })
+    .filter(r => r.first!=null).sort((a,b) => b.n - a.n || a.name.localeCompare(b.name,'da'));
+  const dayMs = 86400000, t0 = parseISO(todayISO()).getTime();
+  const within = d => done.filter(s => s.date && t0 - parseISO(s.date).getTime() < d*dayMs).length;
+  const up = rows.filter(r => r.pc!=null && r.pc > 0).length, multi = rows.filter(r => r.pc!=null).length;
+  const tile = (k, v, sub, hi) => h('div',{class:'tile'}, h('div',{class:'k'}, k), h('div',{class:'v'}, v), sub ? h('div',{class:'d'+(hi?' up':'')}, sub) : null);
+  stack.append(h('div',{class:'tiles'},
+    tile('Træninger', String(done.length), 'i alt'),
+    tile('Seneste 4 uger', String(within(28)), fmtNum(Math.round(within(56)/8*10)/10)+' pr. uge over 8 uger'),
+    tile('I fremgang', multi ? up+' af '+multi : '–', 'øvelser siden start', up>0),
+    tile('Rekorder', String(done.filter(s => s.date && t0 - parseISO(s.date).getTime() < 28*dayMs).reduce((a, s) => a + (s.exercises||[]).filter(ex => (ex.sets||[]).some(hasVal) && recordsFor(ex, bestsFor(ex.name, s.seq, s.id), false).list.length).length, 0)), 'seneste 4 uger')));
+  // volumen pr. uge
+  const wk = new Map();
+  for (const s of done.slice().reverse()){ if (!s.date) continue; const w = isoWeek(s.date); const key = w.year+'-'+String(w.week).padStart(2,'0'); let v = 0; for (const ex of s.exercises||[]) v += exVolume((ex.sets||[]).filter(hasVal)) || 0; if (!wk.has(key)) wk.set(key, { v:0, label:'u'+w.week }); wk.get(key).v += v; }
+  const wpts = [...wk.entries()].sort((a,b)=>a[0]<b[0]?-1:1).slice(-16).map(x => ({ v: Math.round(x[1].v), label: x[1].label })).filter(p => p.v > 0);
+  if (wpts.length >= 2) stack.append(h('div',{class:'wk', style:'margin:6px 0 0'}, 'Volumen pr. uge'), lineChart(wpts, ' kg'));
+  stack.append(h('div',{class:'wk', style:'margin:6px 0 0'}, 'Øvelser · første gang til nu'));
+  const fmtV = (r, v) => r.ser.kind==='r' && r.ser.tm ? fmtSec(v) : fmtNum(v)+(r.ser.kind==='r' ? '' : ' kg');
+  for (const r of rows){
+    stack.append(h('button',{class:'prow2', type:'button', onclick:()=>{ S.histEx = r.k; S.histMetric=''; S.progDetail = true; render(); window.scrollTo(0,0); }},
+      h('div',{class:'grow'}, h('div',{class:'nm'}, r.name), h('div',{class:'sub'}, plural(r.n,'gang','gange')+' · '+r.ser.label+(r.best!=null && r.best!==r.last ? ' · bedst '+fmtV(r, r.best) : ''))),
+      h('div',{class:'val'}, r.pc!=null ? h('b',{class: r.pc>0 ? 'up' : ''}, (r.pc>0 ? '▲ +' : r.pc<0 ? '▼ ' : '')+r.pc+' %') : h('b',null,'ny'), r.pc!=null ? fmtV(r, r.first)+' → '+fmtV(r, r.last) : fmtV(r, r.last)),
+      h('span',{class:'muted'}, '›')));
+  }
   main.replaceChildren(tabs(), stack);
 }
 function renderSessions(stack){
@@ -1048,7 +1233,7 @@ function renderSessions(stack){
     const wk = weekLabel(s);
     if (wk !== lastWk){ wrap.append(h('div',{class:'wk'}, wk)); lastWk = wk; }
     const open = S.expanded.has(s.id);
-    const item = h('div',{class:'hitem'});
+    const item = h('div',{class:'hitem', id:'h-'+s.id});
     item.append(h('button',{class:'hbtn', 'aria-expanded':open?'true':'false', onclick:()=>{ if(open) S.expanded.delete(s.id); else S.expanded.add(s.id); render(); }},
       h('div',{class:'grow'}, h('div',{class:'d'}, s.dayName||'Træning'), h('div',{class:'m'}, s.date ? fmtDate(s.date, true) : 'Numbers · uge '+s.week, ' · ', plural((s.exercises||[]).filter(e=>(e.sets||[]).some(hasVal)).length,'øvelse','øvelser'))),
       h('span',{class:'muted'}, open ? '▴' : '▾')));
@@ -1145,6 +1330,7 @@ function route(){
     flushAll(); dropWork(S.cid);
     S.cid = cid; S.sessions = new Map(); S.list=[]; S.sessionsLoaded=false; S.edit=null; S.summary=null; S.menu=false; S.confirm=null; S.expanded=new Set(); S.histEx='';
     if (cid && S.tab!=='program') S.tab = 'train';
+    stopRest(); holdAwake(false); S.progDetail=false; S.calMonth=null; S.charts=new Set(); S.warm=new Set();
     if (cid && S.db) subscribeSessions(cid);
   }
   if (!cid) S.tab='train';
