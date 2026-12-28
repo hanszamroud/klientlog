@@ -235,7 +235,9 @@
    "name": "Birgitte Christensen",
    "addTo": [
     "Birgitte Christensen",
-    "Birgitte Christensen"
+    "Birgitte Christensen",
+    "Birgitte C.",
+    "Birgitte C"
    ],
    "onlyExisting": true,
    "archived": false,
@@ -246,7 +248,7 @@
      "exercises": [
       {
        "id": "e-mp-birgitte-christensen-0",
-       "name": "45’s",
+       "name": "ISO 45’s",
        "sets": 2,
        "reps": "",
        "note": "",
@@ -254,10 +256,10 @@
       },
       {
        "id": "e-mp-birgitte-christensen-1",
-       "name": "INCLINE PUSH UP",
+       "name": "BOSU PUSH UP ISO",
        "sets": 2,
-       "reps": "8-12",
-       "note": "Push. Kroppen lige som en planke.",
+       "reps": "",
+       "note": "",
        "superset": false
       },
       {
@@ -286,7 +288,7 @@
       },
       {
        "id": "e-mp-birgitte-christensen-5",
-       "name": "KNEE STAND BALL ROTATION",
+       "name": "SEATED BALL ROTATION",
        "sets": 2,
        "reps": "",
        "note": "",
