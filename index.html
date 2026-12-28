@@ -676,7 +676,7 @@ function renderHome(main){
             S.local ? h('label',{class:'btn sm', for:'impFile'}, 'Importér backup', h('input',{type:'file', id:'impFile', accept:'.json,application/json', hidden:true, onchange:(ev)=>{ const f=ev.target.files&&ev.target.files[0]; ev.target.value=''; if (f) importBackup(f); }})) : null)
         : h('div',{class:'small muted'},'Eksport er ikke tilgængelig i denne visning. Åbn appen på claude.ai og prøv igen.'),
       h('div',{class:'small muted', id:'expStatus', style:'margin-top:8px'}, S.expStatus||'')),
-    h('div',{class:'small muted', style:'text-align:center'}, 'Version 27.12b')
+    h('div',{class:'small muted', style:'text-align:center'}, 'Version 28.12')
   ));
 }
 let exporting = false;
@@ -1391,6 +1391,8 @@ async function syncRepoPrograms(){
           const want = c.addTo.map(n => String(n).trim().toLowerCase());
           const all = await S.db.collection('clients').get();
           const hit = all.docs.find(d => want.includes(String((d.data()||{}).name||'').trim().toLowerCase()));
+          if (!hit && c.onlyExisting) continue;        // programmet er kun til klienter der findes i forvejen
+          if (hit && c.onlyExisting && (hit.data()||{}).archived) continue;
           if (hit){
             const cur = hit.data(); const days = (cur.days||[]).slice(); const ids = new Set(days.map(d => d.id));
             const extra = (c.days||[]).filter(d => d && !ids.has(d.id));

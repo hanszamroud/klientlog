@@ -1,0 +1,1603 @@
+{
+ "app": "Klientlog",
+ "exportedAt": "2026-12-28T08:00:00.000Z",
+ "clients": [
+  {
+   "id": "anja",
+   "name": "Anja",
+   "addTo": [
+    "Anja",
+    "Anja"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-anja",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-anja-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-anja-1",
+       "name": "INCLINE PUSH UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-anja-2",
+       "name": "DB GOBLET SQUAT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-anja-3",
+       "name": "SEATED CABLE ROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-anja-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-anja-5",
+       "name": "FARMERS ROTATION",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-anja-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "anne-beate",
+   "name": "Anne Beate",
+   "addTo": [
+    "Anne Beate",
+    "Anne Beate"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-anne-beate",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-anne-beate-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-anne-beate-1",
+       "name": "INCLINE PUSH UPS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-anne-beate-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-anne-beate-3",
+       "name": "SEATED CABLE ROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-anne-beate-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-anne-beate-5",
+       "name": "THROW ROTATION",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-anne-beate-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "bettina",
+   "name": "Bettina",
+   "addTo": [
+    "Bettina",
+    "Bettina"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-bettina",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-bettina-0",
+       "name": "45’s",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-bettina-1",
+       "name": "INCLINE PUSH UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-bettina-2",
+       "name": "BOX GOBLET SQUAT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-bettina-3",
+       "name": "SEATED ROW CABLE",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-bettina-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-bettina-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-bettina-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "birgitte-christensen",
+   "name": "Birgitte Christensen",
+   "addTo": [
+    "Birgitte Christensen",
+    "Birgitte Christensen"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-birgitte-christensen",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-birgitte-christensen-0",
+       "name": "45’s",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-birgitte-christensen-1",
+       "name": "INCLINE PUSH UP",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Push. Kroppen lige som en planke.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-birgitte-christensen-2",
+       "name": "BOX SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Sæt dig let på bænken og rejs dig igen. Kropsvægt først.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-birgitte-christensen-3",
+       "name": "SEATED CABLE ROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-birgitte-christensen-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-birgitte-christensen-5",
+       "name": "KNEE STAND BALL ROTATION",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-birgitte-christensen-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "cecilie",
+   "name": "Cecilie",
+   "addTo": [
+    "Cecilie",
+    "Cecilie"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-cecilie",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-cecilie-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-cecilie-1",
+       "name": "INCLINE PUSH UP (31)",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-cecilie-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-cecilie-3",
+       "name": "SEATED CABLE ROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-cecilie-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-cecilie-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-cecilie-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "frederik-aakard",
+   "name": "Frederik Aakard",
+   "addTo": [
+    "Frederik Aakard",
+    "Frederik Aakard"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-frederik-aakard",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-frederik-aakard-0",
+       "name": "SLDL",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-frederik-aakard-1",
+       "name": "PUSH UPS / INCLINE",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-frederik-aakard-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-frederik-aakard-3",
+       "name": "SEATED CABLE ROW WIDE NEUTRAL",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-frederik-aakard-4",
+       "name": "SL LUNGES",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-frederik-aakard-5",
+       "name": "ROTATIONAL THROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-frederik-aakard-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "irene-lassen",
+   "name": "Irene Lassen",
+   "addTo": [
+    "Irene Lassen",
+    "Irene Lassen"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-irene-lassen",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-irene-lassen-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-irene-lassen-1",
+       "name": "INCLINE PUSH UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-irene-lassen-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-irene-lassen-3",
+       "name": "SEATED ROW MACHINE",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-irene-lassen-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-irene-lassen-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-irene-lassen-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "irina",
+   "name": "Irina",
+   "addTo": [
+    "Irina",
+    "Irina"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-irina",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-irina-0",
+       "name": "SUMO DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-irina-1",
+       "name": "PUSH UP NEUTRAL",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-irina-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-irina-3",
+       "name": "ASSISTED PULL UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-irina-4",
+       "name": "REVERSE LUNGES",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Træd bagud og skub fra med forreste ben.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-irina-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-irina-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "jesper-g",
+   "name": "Jesper G.",
+   "addTo": [
+    "Jesper G.",
+    "Jesper G"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-jesper-g",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-jesper-g-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-jesper-g-1",
+       "name": "PUSH UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-jesper-g-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-jesper-g-3",
+       "name": "LAT. PULLDOWN NEUTRAL",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-jesper-g-4",
+       "name": "DB LUNGES",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Lange rolige skridt, overkroppen rank.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-jesper-g-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-jesper-g-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "kristoffer",
+   "name": "Kristoffer",
+   "addTo": [
+    "Kristoffer",
+    "Kristoffer"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-kristoffer",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-kristoffer-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-kristoffer-1",
+       "name": "BENCH PRESS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-kristoffer-2",
+       "name": "SQUAT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-kristoffer-3",
+       "name": "NEUTRAL ASSISTED PULL UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-kristoffer-4",
+       "name": "DB LUNGES",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Lange rolige skridt, overkroppen rank.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-kristoffer-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-kristoffer-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "lars-g",
+   "name": "Lars G.",
+   "addTo": [
+    "Lars G.",
+    "Lars G"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-lars-g",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-lars-g-0",
+       "name": "BARBELL 45’s (4)",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-lars-g-1",
+       "name": "INCLINE PUSH UPS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-lars-g-2",
+       "name": "BOX GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Sæt dig let på bænken og rejs dig igen.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-lars-g-3",
+       "name": "SEATED CABLE ROW SUPINATED",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-lars-g-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-lars-g-5",
+       "name": "ROTATIONAL BALL THROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-lars-g-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "mathias-a",
+   "name": "Mathias A.",
+   "addTo": [
+    "Mathias A.",
+    "Mathias A"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-mathias-a",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-mathias-a-0",
+       "name": "TRAP BAR DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-mathias-a-1",
+       "name": "PUSH UPS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mathias-a-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-mathias-a-3",
+       "name": "NEUTRAL LAT. PULLDOWN",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mathias-a-4",
+       "name": "DB LUNGES",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Lange rolige skridt, overkroppen rank.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-mathias-a-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mathias-a-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "mikael-tomassen",
+   "name": "Mikael Tomassen",
+   "addTo": [
+    "Mikael Tomassen",
+    "Mikael Tomassen"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-mikael-tomassen",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-mikael-tomassen-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikael-tomassen-1",
+       "name": "BENCH PRESS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikael-tomassen-2",
+       "name": "SQUAT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikael-tomassen-3",
+       "name": "PENDLAY ROW SUPINATED",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikael-tomassen-4",
+       "name": "DB LUNGES",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Lange rolige skridt, overkroppen rank.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikael-tomassen-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikael-tomassen-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "mikkel-n",
+   "name": "Mikkel N.",
+   "addTo": [
+    "Mikkel N.",
+    "Mikkel N"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-mikkel-n",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-mikkel-n-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-mikkel-n-1",
+       "name": "BENCH PRESS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikkel-n-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-mikkel-n-3",
+       "name": "CHIN UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikkel-n-4",
+       "name": "DB LUNGES",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Lange rolige skridt, overkroppen rank.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-mikkel-n-5",
+       "name": "ROTATION THROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-mikkel-n-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "niels-flach",
+   "name": "Niels Flach",
+   "addTo": [
+    "Niels Flach",
+    "Niels Flach"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-niels-flach",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-niels-flach-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-niels-flach-1",
+       "name": "PUSH UPS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-niels-flach-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-niels-flach-3",
+       "name": "SEATED ROW CHEST SUPPORT (4)",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-niels-flach-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-niels-flach-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-niels-flach-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "nikolai-f",
+   "name": "Nikolai F.",
+   "addTo": [
+    "Nikolai F.",
+    "Nikolai F"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-nikolai-f",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-nikolai-f-0",
+       "name": "DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-nikolai-f-1",
+       "name": "PUSH UP / INCLINE PUSH UP",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-nikolai-f-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-nikolai-f-3",
+       "name": "SEATED CABLE ROW",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-nikolai-f-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-nikolai-f-5",
+       "name": "FARMERS CARRY ROTATION",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-nikolai-f-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "simon",
+   "name": "Simon",
+   "addTo": [
+    "Simon",
+    "Simon"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-simon",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-simon-0",
+       "name": "TRAP BAR DEADLIFT",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-simon-1",
+       "name": "BENCH PRESS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-simon-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-simon-3",
+       "name": "SEATED ROW LOW PRO PIN",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-simon-4",
+       "name": "LUNGES",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-simon-5",
+       "name": "CABLE WOODCHOP",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-simon-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "soeren",
+   "name": "Søren",
+   "addTo": [
+    "Søren",
+    "Søren"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-soeren",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-soeren-0",
+       "name": "Deadlift",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-soeren-1",
+       "name": "Incline Push Up",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Push. Kroppen lige som en planke.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-soeren-2",
+       "name": "Goblet Squat",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-soeren-3",
+       "name": "Seated Cable Row",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-soeren-4",
+       "name": "Split Squat",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-soeren-5",
+       "name": "Seated Russian Twist",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-soeren-6",
+       "name": "Pallof Press",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "tobias-nielsen",
+   "name": "Tobias Nielsen",
+   "addTo": [
+    "Tobias Nielsen",
+    "Tobias Nielsen"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-tobias-nielsen",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-tobias-nielsen-0",
+       "name": "45’s",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-tobias-nielsen-1",
+       "name": "BB PUSH UPS",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-tobias-nielsen-2",
+       "name": "GOBLET SQUAT",
+       "sets": 2,
+       "reps": "8-12",
+       "note": "Squat. Vægten foran brystet, knæene ud over tæerne.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-tobias-nielsen-3",
+       "name": "BARBELL ROW SUPINATED",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-tobias-nielsen-4",
+       "name": "SPLIT SQUAT",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-tobias-nielsen-5",
+       "name": "FARMERS ROTATION",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-tobias-nielsen-6",
+       "name": "PALLOF PRESS",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "rasmus-b",
+   "name": "Rasmus B.",
+   "addTo": [
+    "Rasmus B.",
+    "Rasmus B",
+    "Fino"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-rasmus-b",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-rasmus-b-0",
+       "name": "DB Romanian Deadlift",
+       "sets": 2,
+       "reps": "8-10",
+       "note": "Hinge. Numsen bagud, håndvægtene tæt på benene.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-rasmus-b-1",
+       "name": "Incline Push-Up",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-rasmus-b-2",
+       "name": "Goblet Squat",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-rasmus-b-3",
+       "name": "Inverted Row",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-rasmus-b-4",
+       "name": "DB LUNGES",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-rasmus-b-5",
+       "name": "Cable Woodchop",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-rasmus-b-6",
+       "name": "Pallof Press",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  },
+  {
+   "id": "raymond",
+   "name": "Raymond",
+   "addTo": [
+    "Raymond",
+    "Raymond"
+   ],
+   "onlyExisting": true,
+   "archived": false,
+   "days": [
+    {
+     "id": "d-mp-raymond",
+     "name": "BEVÆGELSESMØNSTRE",
+     "exercises": [
+      {
+       "id": "e-mp-raymond-0",
+       "name": "Kettlebell Deadlift",
+       "sets": 2,
+       "reps": "8-10",
+       "note": "Hinge. Kettlebell mellem fødderne, numsen bagud, ryggen lang.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-raymond-1",
+       "name": "Machine Chest Press",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-raymond-2",
+       "name": "Box Squat",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": true
+      },
+      {
+       "id": "e-mp-raymond-3",
+       "name": "Lat Pulldown",
+       "sets": 2,
+       "reps": "",
+       "note": "",
+       "superset": false
+      },
+      {
+       "id": "e-mp-raymond-4",
+       "name": "Split Squat",
+       "sets": 2,
+       "reps": "8 pr. ben",
+       "note": "Lunge. Hold i noget hvis balancen driller. Bagerste knæ roligt mod gulvet.",
+       "superset": true
+      },
+      {
+       "id": "e-mp-raymond-5",
+       "name": "Cable Woodchop",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Rotate. Drej fra hofte og brystkasse, armene følger med.",
+       "superset": false
+      },
+      {
+       "id": "e-mp-raymond-6",
+       "name": "Pallof Press",
+       "sets": 2,
+       "reps": "10 pr. side",
+       "note": "Resist rotation. Pres lige frem og hold 2 sek. Kroppen må ikke dreje.",
+       "superset": false
+      }
+     ]
+    }
+   ],
+   "last": null,
+   "sessions": []
+  }
+ ]
+}
