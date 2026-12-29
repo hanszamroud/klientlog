@@ -676,7 +676,7 @@ function renderHome(main){
             S.local ? h('label',{class:'btn sm', for:'impFile'}, 'Importér backup', h('input',{type:'file', id:'impFile', accept:'.json,application/json', hidden:true, onchange:(ev)=>{ const f=ev.target.files&&ev.target.files[0]; ev.target.value=''; if (f) importBackup(f); }})) : null)
         : h('div',{class:'small muted'},'Eksport er ikke tilgængelig i denne visning. Åbn appen på claude.ai og prøv igen.'),
       h('div',{class:'small muted', id:'expStatus', style:'margin-top:8px'}, S.expStatus||'')),
-    h('div',{class:'small muted', style:'text-align:center'}, 'Version 28.12b')
+    h('div',{class:'small muted', style:'text-align:center'}, 'Version 29.12')
   ));
 }
 let exporting = false;
@@ -1003,12 +1003,7 @@ function renderEditor(main, force){
       const row = h('div',{class:'setrow'}, h('span',{class:'idx num'}, j+1), reps, h('span',{class:'x'},'×'), wt, h('span',{class:'unit'}, wtext ? '' : 'kg'),
         h('button',{class:'rm', 'aria-label':'Fjern sæt', disabled:ro, onclick:()=>{ ex.sets.splice(j,1); saveEdit(0); syncProgram(); render(true); }}, '–'));
       setsEl.append(row);
-      // Pausen starter når sættet er udfyldt og feltet forlades. I et superset først efter den sidste øvelse.
-      if (live) row.addEventListener('focusout', () => setTimeout(() => {
-        if (row.contains(document.activeElement) || !String(st.reps||'').trim() || timed.has(st)) return;
-        timed.add(st); if (ex.superset && i < s.exercises.length-1) return;
-        startRest(ex.rest!=null ? ex.rest : restDefault(), ex.name);
-      }, 0));
+
     });
     card.append(setsEl);
     setTimeout(updateProg, 0);
@@ -1022,8 +1017,6 @@ function renderEditor(main, force){
       h('button',{class:'btn sm', disabled:ro, onclick:()=>{ ex.sets.push({reps:'',weight:''}); saveEdit(0); syncProgram(); render(true); setTimeout(()=>{ const ins=card.querySelectorAll('.setrow input'); const t=ins[ins.length-2]; if(t) t.focus(); },0); }}, '+ Sæt'),
       best.n ? h('button',{class:'btn sm'+(S.charts.has(chartKey)?' on':''), 'aria-pressed':S.charts.has(chartKey)?'true':'false', onclick:()=>{ if (S.charts.has(chartKey)) S.charts.delete(chartKey); else S.charts.add(chartKey); render(true); }}, 'Graf') : null,
       (!timeMode && !wtext && !assist) ? h('button',{class:'btn sm'+(S.warm.has(chartKey)?' on':''), 'aria-pressed':S.warm.has(chartKey)?'true':'false', title:'Forslag til opvarmningssæt', onclick:(ev)=>{ if (S.warm.has(chartKey)) S.warm.delete(chartKey); else S.warm.add(chartKey); ev.currentTarget.classList.toggle('on', S.warm.has(chartKey)); drawWarm(); }}, 'Opvarmning') : null,
-      h('select',{class:'restsel', disabled:ro, 'aria-label':'Pause efter sæt', title:'Pause efter hvert sæt', onchange:(ev)=>{ ex.rest = +ev.target.value; saveEdit(0); if (canSync()){ const px = (programDay().exercises||[]).find(x=>norm(x.name)===norm(ex.name)); if (px && px.rest!==ex.rest){ px.rest = ex.rest; saveClient(S.cid, 0); } } }},
-        REST_OPTS.map(v => h('option',{value:String(v), selected: v===(ex.rest!=null ? ex.rest : restDefault())}, 'Pause '+restLabel(v)))),
       last ? h('button',{class:'btn sm', disabled:ro, onclick:()=>{ copyLast(ex, last); saveEdit(0); render(true); }}, 'Som sidst') : null,
       ex.note ? null : h('button',{class:'btn sm ghost', disabled:ro, onclick:()=>{ const ta = card.querySelector('textarea'); ta.hidden = false; ta.focus(); }}, 'Note'),
       i < s.exercises.length-1 ? h('button',{class:'btn sm'+(ex.superset?' on':''), disabled:ro, 'aria-pressed':ex.superset?'true':'false', onclick:()=>{ ex.superset=!ex.superset; saveEdit(0); syncProgram(); render(true); }}, ex.superset ? 'Superset ✓' : 'Superset') : null);
